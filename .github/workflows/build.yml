@@ -1,0 +1,46 @@
+name: Build PS2Recomp ARM64
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout Recompiled Game Output
+        uses: actions/checkout@v4
+
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git cmake ninja-build build-essential \
+            libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev libavcodec-dev libavformat-dev \
+            libavutil-dev libswresample-dev libswscale-dev
+
+      - name: Clone PS2Recomp Repository
+        run: |
+          git clone --recursive https://github.com ~/ps2recomp
+
+      - name: Copy Generated C++ & Headers into Runtime
+        run: |
+          cp output/*.cpp ~/ps2recomp/ps2xRuntime/src/runner/
+          cp output/*.h ~/ps2recomp/ps2xRuntime/include/
+
+      - name: Configure & Build ps2EntryRunner
+        run: |
+          cd ~/ps2recomp
+          cmake -S . -B out/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS_RELEASE="-O2 -g0 -DNDEBUG" \
+            -DCMAKE_C_FLAGS_RELEASE="-O2 -g0 -DNDEBUG"
+          cmake --build out/build --target ps2EntryRunner -j$(nproc)
+
+      - name: Upload Compiled Binary Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps2EntryRunner-arm64
+          path: ~/ps2recomp/out/build/ps2xRuntime/ps2EntryRunner

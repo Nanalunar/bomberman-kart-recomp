@@ -1,0 +1,41 @@
+#include <stdexcept>
+#include "ps2_runtime_macros.h"
+#include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
+#include <ps2_recompiled_stubs.h>
+
+#include "ps2_syscalls.h"
+#include "ps2_stubs.h"
+
+#ifdef PS2_FUNCTION_LOG_TRACKER
+#include "ps2_log.h"
+#endif
+
+// Function: sub_0014AE00
+// Address: 0x14ae00 - 0x14ae10
+void sub_0014AE00_0x14ae00(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime) {
+#ifdef PS2_FUNCTION_LOG_TRACKER
+    PS_LOG_ENTRY("sub_0014AE00_0x14ae00");
+#endif
+
+    ctx->pc = 0x14ae00u;
+
+    // 0x14ae00: 0x3c040015  lui         $a0, 0x15
+    ctx->pc = 0x14ae00u;
+    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)21 << 16));
+    // 0x14ae04: 0x804fdc8  j           func_13F720
+    ctx->pc = 0x14AE04u;
+    ctx->pc = 0x14AE08u;
+    ctx->in_delay_slot = true;
+    ctx->branch_pc = 0x14AE04u;
+    // 0x14ae08: 0x2484ab80  addiu       $a0, $a0, -0x5480 (Delay Slot)
+    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294945664));
+    ctx->in_delay_slot = false;
+    ctx->pc = 0x13F720u;
+    sub_0013F720_0x13f720(rdram, ctx, runtime); return;
+    ctx->pc = 0x14AE0Cu;
+    // 0x14ae0c: 0x0  nop
+    ctx->pc = 0x14ae0cu;
+    // NOP
+    ctx->pc = 0x14ae10u;
+}

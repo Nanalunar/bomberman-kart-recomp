@@ -1,0 +1,42 @@
+#include <stdexcept>
+#include "ps2_runtime_macros.h"
+#include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
+#include <ps2_recompiled_stubs.h>
+
+#include "ps2_syscalls.h"
+#include "ps2_stubs.h"
+
+#ifdef PS2_FUNCTION_LOG_TRACKER
+#include "ps2_log.h"
+#endif
+
+// Function: sub_00192200
+// Address: 0x192200 - 0x192210
+void sub_00192200_0x192200(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime) {
+#ifdef PS2_FUNCTION_LOG_TRACKER
+    PS_LOG_ENTRY("sub_00192200_0x192200");
+#endif
+
+    ctx->pc = 0x192200u;
+
+    // 0x192200: 0xc0402d  daddu       $t0, $a2, $zero
+    ctx->pc = 0x192200u;
+    SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
+    // 0x192204: 0x2407005a  addiu       $a3, $zero, 0x5A
+    ctx->pc = 0x192204u;
+    SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 90));
+    // 0x192208: 0x8064888  j           func_192220
+    ctx->pc = 0x192208u;
+    ctx->pc = 0x19220Cu;
+    ctx->in_delay_slot = true;
+    ctx->branch_pc = 0x192208u;
+    // 0x19220c: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
+    SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
+    ctx->in_delay_slot = false;
+    ctx->pc = 0x192220u;
+    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x192220u, 0x192208u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
+        return;
+    }
+    ctx->pc = 0x192210u;
+}
