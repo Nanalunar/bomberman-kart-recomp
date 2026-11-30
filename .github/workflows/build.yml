@@ -23,7 +23,7 @@ jobs:
 
       - name: Clone PS2Recomp Repository
         run: |
-          git clone --recursive https://github.com ~/ps2recomp
+          git clone --recursive https://github.com/ran-j/ps2recomp.git ~/ps2recomp
 
       - name: Copy Generated C++ & Headers into Runtime
         run: |
