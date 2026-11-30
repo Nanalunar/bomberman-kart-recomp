@@ -8,6 +8,7 @@ on:
 jobs:
   build-arm64:
     runs-on: ubuntu-24.04-arm
+    container: debian:trixie
 
     steps:
       - name: Checkout Recompiled Game Output
@@ -15,15 +16,15 @@ jobs:
 
       - name: Install Build Dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git cmake ninja-build build-essential \
+          apt-get update
+          apt-get install -y git cmake ninja-build build-essential \
             libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev \
             libxcursor-dev libxi-dev libavcodec-dev libavformat-dev \
             libavutil-dev libswresample-dev libswscale-dev
 
       - name: Clone PS2Recomp Repository
         run: |
-          git clone --recursive https://github.com/ran-j/ps2recomp.git ~/ps2recomp
+          git clone --recursive https://github.com/ran-j/ps2recomp ~/ps2recomp
 
       - name: Copy Generated C++ & Headers into Runtime
         run: |
