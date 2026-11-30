@@ -26,6 +26,11 @@ jobs:
         run: |
           git clone --recursive https://github.com/ran-j/ps2recomp ~/ps2recomp
 
+      - name: Patch EeScheduler Stack Size & Diagnostics
+        run: |
+          sed -i 's/constexpr uint32_t kInvocationStackSize = 0x4000u;/constexpr uint32_t kInvocationStackSize = 0x800u;/' ~/ps2recomp/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+          sed -i 's/throw std::runtime_error("EE invocation stack space exhausted");/std::cerr << "[DEBUG] Exhausted at PC=0x" << std::hex << owner->pc << " depth=" << std::dec << depth << std::endl; throw std::runtime_error("EE invocation stack space exhausted");/' ~/ps2recomp/ps2xRuntime/src/lib/Kernel/EeScheduler.cpp
+          
       - name: Copy Generated C++ & Headers into Runtime
         run: |
           cp output/*.cpp ~/ps2recomp/ps2xRuntime/src/runner/
